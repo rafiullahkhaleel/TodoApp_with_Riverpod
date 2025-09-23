@@ -12,52 +12,87 @@ class TaskDialog extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final provider = ref.read(todoProvider.notifier);
     return FloatingActionButton(
+      backgroundColor: Colors.greenAccent,
       onPressed: () {
         showDialog(
           context: context,
           builder: (context) {
             return Dialog(
+              backgroundColor: Colors.greenAccent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 20,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 10,
+                  spacing: 15,
                   children: [
+                    const Text(
+                      "Add New Task",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
                     TextField(
                       controller: nameController,
                       decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.title),
                         hintText: 'Task Name',
-                        border: OutlineInputBorder(),
+                        filled: true,
+                        fillColor: Colors.grey[100],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
                     TextField(
-                      readOnly: false,
                       controller: dateController,
                       decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.date_range),
                         hintText: 'Date',
-                        border: OutlineInputBorder(),
+                        filled: true,
+                        fillColor: Colors.grey[100],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
+                    const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         TextButton(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.grey[600],
+                          ),
                           onPressed: () {
                             Navigator.of(context).pop();
                           },
-                          child: Text('Cancel'),
+                          child: const Text('Cancel',style: TextStyle(color: Colors.black),),
                         ),
-                        TextButton(onPressed: () {
-                           provider.addTask(nameController.text, dateController.text);
-                           Navigator.of(context).pop();
-
-                        }, child: Text('Create')),
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () {
+                            provider.addTask(
+                              nameController.text,
+                              dateController.text,
+                            );
+                            Navigator.of(context).pop();
+                          },
+                          icon: const Icon(Icons.save, size: 18,color: Colors.black,),
+                          label: const Text("Create",style: TextStyle(color: Colors.black),),
+                        ),
                       ],
                     ),
                   ],
@@ -67,7 +102,7 @@ class TaskDialog extends ConsumerWidget {
           },
         );
       },
-      child: Icon(Icons.add),
+      child: const Icon(Icons.add, color: Colors.black),
     );
   }
 }

@@ -8,23 +8,64 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    TextEditingController nameController = TextEditingController();
-    TextEditingController dateController = TextEditingController();
+    final readProvider = ref.read(todoProvider.notifier);
+    final tasks = ref.watch(todoProvider);
+
     return Scaffold(
-      appBar: AppBar(title: Text('Tasks'), centerTitle: true),
-      body: ListView.builder(
-        itemCount: ref.watch(todoProvider).length,
-        itemBuilder: (context, index) {
-          final provider = ref.watch(todoProvider)[index];
-          return ListTile(
-            title: Text(provider.name),
-            subtitle: Text(provider.data),
-          );
-        },
+      backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        title: const Text(
+          '📋 My Tasks',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+        ),
+        centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.greenAccent,
+        foregroundColor: Colors.black,
       ),
+      body:
+          tasks.isEmpty
+              ? Center(
+                child: Text(
+                  "No tasks yet! 📝",
+                  style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+                ),
+              )
+              : ListView.builder(
+                padding: const EdgeInsets.all(12),
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  final task = tasks[index];
+                  return Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    elevation: 4,
+                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.greenAccent,
+                        child: Icon(Icons.task_alt, color: Colors.black),
+                      ),
+                      title: Text(
+                        task.name,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                      subtitle: Text(
+                        task.data,
+                        style: TextStyle(color: Colors.grey[600]),
+                      ),
+                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                    ),
+                  );
+                },
+              ),
       floatingActionButton: TaskDialog(
-        nameController: nameController,
-        dateController: dateController,
+        nameController: readProvider.nameController,
+        dateController: readProvider.dateController,
       ),
     );
   }
