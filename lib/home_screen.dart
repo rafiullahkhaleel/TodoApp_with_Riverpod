@@ -22,6 +22,17 @@ class HomeScreen extends ConsumerWidget {
         elevation: 0,
         backgroundColor: Colors.greenAccent,
         foregroundColor: Colors.black,
+        actions: [
+          CircleAvatar(
+            backgroundColor: Colors.white,
+            radius: 17,
+            child: Text(
+              tasks.length.toString(),
+              style: TextStyle(fontSize: 20),
+            ),
+          ),
+          SizedBox(width: 10),
+        ],
       ),
       body:
           tasks.isEmpty
@@ -54,19 +65,21 @@ class HomeScreen extends ConsumerWidget {
                           fontSize: 16,
                         ),
                       ),
-                      subtitle: Text(
-                        task.data,
-                        style: TextStyle(color: Colors.grey[600]),
+                      subtitle: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            task.data,
+                            style: TextStyle(color: Colors.grey[600]),
+                          ),
+                          Text(task.time),
+                        ],
                       ),
-                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                     ),
                   );
                 },
               ),
-      floatingActionButton: TaskDialog(
-        nameController: readProvider.nameController,
-        dateController: readProvider.dateController,
-      ),
+      floatingActionButton: TaskDialog(),
     );
   }
 }
