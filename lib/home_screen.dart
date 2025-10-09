@@ -75,17 +75,43 @@ class HomeScreen extends ConsumerWidget {
                           Text(task.time),
                         ],
                       ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                        onPressed: () {
-                          readProvider.delete(task.id);
-                        },
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.edit, color: Colors.black),
+                            onPressed: () {
+                              readProvider.forEdit(task);
+                              showDialog(
+                                context: context,
+                                builder: (_) => TaskDialog(id: task.id),
+                              );
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete, color: Colors.red),
+                            onPressed: () {
+                              readProvider.delete(task.id);
+                            },
+                          ),
+                        ],
                       ),
                     ),
                   );
                 },
               ),
-      floatingActionButton: TaskDialog(),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.greenAccent,
+        onPressed: () {
+          showDialog(
+            context: context,
+            builder: (context) {
+              return TaskDialog(id: null);
+            },
+          );
+        },
+          child: const Icon(Icons.add, color: Colors.black),
+      ),
     );
   }
 }

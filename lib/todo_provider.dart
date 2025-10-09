@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -18,8 +17,9 @@ class TodoNotifier extends StateNotifier<List<TodoModel>> {
   void addTask() {
     if (nameController.text.isEmpty ||
         dateController.text.isEmpty ||
-        timeController.text.isEmpty)
+        timeController.text.isEmpty) {
       return;
+    }
     state = [
       ...state,
       TodoModel(
@@ -63,10 +63,31 @@ class TodoNotifier extends StateNotifier<List<TodoModel>> {
     }
   }
 
-  void delete(double id){
-    state.removeWhere((item){
+  void delete(double id) {
+    state.removeWhere((item) {
       return item.id == id;
     });
     state = state.toList();
+  }
+
+  bool isEdit = false;
+  forEdit(TodoModel item) {
+    nameController.text = item.name;
+    timeController.text = item.time;
+    dateController.text = item.data;
+    isEdit = true;
+  }
+
+  void edit(double id) {
+    state =
+        state.map((item) {
+          return item.id == id
+              ? item.copyWith(
+                name: nameController.text,
+                time: timeController.text,
+                data: dateController.text,
+              )
+              : item;
+        }).toList();
   }
 }
