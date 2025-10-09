@@ -62,4 +62,11 @@ class TodoNotifier extends StateNotifier<List<TodoModel>> {
       timeController.text = DateFormat('jm').format(dt);
     }
   }
+
+  void delete(double id){
+    state.removeWhere((item){
+      return item.id == id;
+    });
+    state = state.toList();
+  }
 }

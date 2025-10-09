@@ -75,6 +75,12 @@ class HomeScreen extends ConsumerWidget {
                           Text(task.time),
                         ],
                       ),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.delete, color: Colors.red),
+                        onPressed: () {
+                          readProvider.delete(task.id);
+                        },
+                      ),
                     ),
                   );
                 },
